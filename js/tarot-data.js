@@ -248,7 +248,7 @@ const TAROT_DECK = [
     "nameKo": "VI. 연인 (The Lovers)",
     "nameEn": "The Lovers",
     "number": "VI",
-    "imgUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3a/TheLovers.jpg",
+    "imgUrl": "../img/lovers.jpg",
     "keywordsUp": [
       "사랑",
       "조화",
@@ -665,7 +665,7 @@ const TAROT_DECK = [
     "upright": {
       "general": "거짓된 자만이나 위선이 갑작스러운 충격과 함께 일시에 무너져 내립니다.",
       "love": "숨겨진 비밀이 드러나거나 갑작스러운 다툼으로 관계가 급변합니다.",
-      "career": "진행 중인 일의 전면 수정이나 예상치 못한 구조조정이 일어납니다.",
+      "career": "진행 중인 일의 전면 수정이나 예상치 못한 구조조정이 일어니다.",
       "wealth": "갑작스러운 지출이나 손실에 대비한 비상금이 필요합니다.",
       "advice": "충격을 겸허히 수용하고 나쁜 기반을 기초부터 다시 차근차근 쌓으세요."
     },
