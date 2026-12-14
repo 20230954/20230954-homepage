@@ -11,9 +11,9 @@ const SPREADS = {
         positions: [{ t: '오늘의 메시지', d: '지금 당신에게 가장 필요한 에너지' }]
     },
     yesno: {
-        name: '예 / 아니오', count: 1, icon: 'fa-circle-question', suggest: 'decision',
-        desc: '궁금한 질문에 대해 예·아니오로 명쾌한 답을 얻습니다.',
-        positions: [{ t: '질문에 대한 답', d: '카드의 기운으로 본 예 / 아니오' }]
+        name: '예 / 아니요', count: 1, icon: 'fa-circle-question', suggest: 'decision',
+        desc: '궁금한 질문에 대해 예·아니요로 명쾌한 답을 얻습니다.',
+        positions: [{ t: '질문에 대한 답', d: '카드의 기운으로 본 예 / 아니요' }]
     },
     three: {
         name: '과거·현재·미래', count: 3, icon: 'fa-hourglass-half',
@@ -992,7 +992,7 @@ function renderEnergyPanel() {
 function getYesNo(item) {
     const t = cardTone(item.card, item.isReversed);
     if (t >= 1) return { key: 'yes', text: '예 (YES)', desc: '카드는 긍정의 신호를 보냅니다. 흐름이 당신 편입니다.', cls: 'is-yes' };
-    if (t <= -1) return { key: 'no', text: '아니오 (NO)', desc: '지금은 조금 어렵다는 신호입니다. 방법이나 시기를 다시 살펴보세요.', cls: 'is-no' };
+    if (t <= -1) return { key: 'no', text: '아니요 (NO)', desc: '지금은 조금 어렵다는 신호입니다. 방법이나 시기를 다시 살펴보세요.', cls: 'is-no' };
     return { key: 'maybe', text: '보류 (MAYBE)', desc: '아직 결정되지 않은 흐름입니다. 당신의 태도와 선택이 결과를 만듭니다.', cls: 'is-maybe' };
 }
 
