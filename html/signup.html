@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
     <title>회원가입 - Mystical Tarot Reading</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -94,7 +95,7 @@
     <header class="relative z-20 container mx-auto px-4 pt-6 pb-2 flex flex-wrap items-center justify-between border-b border-mystic-800/80">
         <div class="flex items-center gap-3 cursor-pointer" onclick="location.href='index.html'">
             <div class="w-10 h-10 rounded-full bg-gold-500/20 border border-gold-500/50 flex items-center justify-center text-gold-300 shadow">
-                <i class="fa-solid fa-sparkles text-lg"></i>
+                <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
             </div>
             <div>
                 <span class="font-cinzel text-lg font-bold tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-gold-200 via-gold-400 to-amber-300">
@@ -119,6 +120,7 @@
                 </button>
                 <div id="dropdown-menu" class="dropdown-content">
                     <a href="index.html"><i class="fa-solid fa-house mr-1.5"></i> 홈으로</a>
+                    <a href="index.html#library"><i class="fa-solid fa-book-open mr-1.5"></i> 카드 도감 (78장)</a>
                     <a href="login.html"><i class="fa-solid fa-right-to-bracket mr-1.5"></i> 로그인</a>
                     <a href="signup.html" class="text-gold-300 font-bold bg-mystic-700/50"><i class="fa-solid fa-user-plus mr-1.5"></i> 회원가입</a>
                     <a href="map.html"><i class="fa-solid fa-map-location-dot mr-1.5"></i> 오시는 길</a>
@@ -145,7 +147,7 @@
             </div>
 
             <!-- 회원가입 폼 -->
-            <form id="signup-form" onsubmit="handleSignup(event)" class="space-y-4">
+            <form id="signup-form" class="space-y-4">
                 <div>
                     <label class="block text-xs font-batang text-gold-300 mb-1">아이디 (이메일)</label>
                     <input type="email" id="signup-email" required placeholder="example@tarot.com" 
@@ -153,7 +155,7 @@
                 </div>
                 <div>
                     <label class="block text-xs font-batang text-gold-300 mb-1">비밀번호</label>
-                    <input type="password" id="signup-pw" required placeholder="비밀번호를 입력하세요" 
+                    <input type="password" id="signup-pw" required minlength="6" placeholder="비밀번호를 입력하세요" 
                            class="w-full bg-mystic-950 border border-mystic-600 rounded-lg px-3 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-gold-400">
                 </div>
                 <div>
@@ -163,7 +165,7 @@
                 </div>
                 <div>
                     <label class="block text-xs font-batang text-gold-300 mb-1">닉네임</label>
-                    <input type="text" id="signup-name" required placeholder="사용하실 닉네임" 
+                    <input type="text" id="signup-name" required maxlength="20" placeholder="사용하실 닉네임" 
                            class="w-full bg-mystic-950 border border-mystic-600 rounded-lg px-3 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-gold-400">
                 </div>
 
@@ -225,36 +227,31 @@
             }
         });
 
-        // 회원가입 처리 로직
-        function handleSignup(event) {
+    </script>
+    <script type="module">
+        import { auth, errorMessage } from "../js/firebase.js";
+        import { createUserWithEmailAndPassword, updateProfile } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+        const $ = id => document.getElementById(id);
+        $('signup-form').addEventListener('submit', async event => {
             event.preventDefault();
-            const email = document.getElementById('signup-email').value.trim();
-            const pw = document.getElementById('signup-pw').value;
-            const pwCheck = document.getElementById('signup-pw-check').value;
-            const name = document.getElementById('signup-name').value.trim();
-
-            if (pw !== pwCheck) {
-                alert("비밀번호가 일치하지 않습니다. 다시 확인해주세요.");
-                return;
+            const email = $('signup-email').value.trim();
+            const pw = $('signup-pw').value;
+            const name = $('signup-name').value.trim();
+            if (pw !== $('signup-pw-check').value) return alert('비밀번호가 일치하지 않습니다.');
+            if (!name) return alert('닉네임을 입력해 주세요.');
+            const button = event.target.querySelector('button[type="submit"]');
+            button.disabled = true;
+            try {
+                const { user } = await createUserWithEmailAndPassword(auth, email, pw);
+                await updateProfile(user, { displayName: name });
+                await user.getIdToken(true); // 게시판 규칙에서 닉네임을 확인할 수 있게 갱신
+                alert(`${name}님, 가입이 완료되었습니다!`);
+                location.href = 'index.html';
+            } catch (e) {
+                alert(errorMessage(e));
+                button.disabled = false;
             }
-
-            // 기존 회원 목록 불러오기
-            let users = JSON.parse(localStorage.getItem('tarot_users')) || [];
-
-            // 중복 이메일 체크
-            const existingUser = users.find(u => u.email === email);
-            if (existingUser) {
-                alert("이미 가입된 이메일(아이디)입니다.");
-                return;
-            }
-
-            // 새 회원 정보 저장
-            users.push({ email, pw, name });
-            localStorage.setItem('tarot_users', JSON.stringify(users));
-
-            alert("회원가입이 완료되었습니다! 로그인 페이지로 이동합니다.");
-            location.href = 'login.html';
-        }
+        });
     </script>
 </body>
 </html>
