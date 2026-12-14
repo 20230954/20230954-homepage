@@ -248,8 +248,7 @@ const TAROT_DECK = [
     "nameKo": "VI. 연인 (The Lovers)",
     "nameEn": "The Lovers",
     "number": "VI",
-    "imgUrl": "https://upload.wikimedia.org/wikipedia/commons/d/db/RWS_Tarot_06_Lovers.jpg",
-    "keywordsUp": [
+"imgUrl": "https://upload.wikimedia.org/wikipedia/commons/d/db/RWS_Tarot_06_Lovers.jpg",    "keywordsUp": [
       "사랑",
       "조화",
       "현명한 선택",
